@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8" />
+    <title>OOB Authentication</title>
+</head>
+<body>
+<h1>Out-of-Band Authentication</h1>
+<p>We sent a push notification to your device. Approve it to continue.</p>
+
+<form method="post" action="/oob/verify">
+    <input type="hidden" name="paresId" th:value="${paresId}" />
+    <button type="submit">Check Status</button>
+</form>
+</body>
+</html>

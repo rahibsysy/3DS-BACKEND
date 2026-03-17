@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8" />
+    <title>3D Secure Login</title>
+</head>
+<body>
+<h1>3D Secure Authentication</h1>
+
+<div th:if="${transaction != null}">
+    <p><strong>Merchant:</strong> <span th:text="${transaction.merchantId}">DEMO_MERCHANT</span></p>
+    <p><strong>Amount:</strong> <span th:text="${transaction.amount}">123.45</span> <span th:text="${transaction.currency}">USD</span></p>
+    <p><strong>Card:</strong> <span th:text="${transaction.maskedCardNumber}">************1111</span></p>
+    <p><strong>Bank:</strong> <span th:text="${transaction.bankName}">DEMO_BANK</span></p>
+</div>
+
+<div th:if="${error != null}">
+    <p style="color: red;" th:text="${error}">Invalid password</p>
+</div>
+
+<form method="post" action="/auth/login">
+    <label for="password">Password</label>
+    <input id="password" name="password" type="password" required />
+    <button type="submit">Authenticate</button>
+</form>
+
+<p>
+    <a href="/oob/authenticate" th:href="@{/oob/authenticate(id=${session.paresId},cn=${session.canal})}">Use OOB</a>
+</p>
+</body>
+</html>
